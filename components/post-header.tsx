@@ -1,8 +1,6 @@
 import { formatDate } from "@/lib/utils";
 import { Calendar, Clock3, User } from "lucide-react";
 import type { PostFrontmatter } from "@/lib/posts";
-import { PostImage } from "@/components/post-image";
-import { resolveFrontmatterImage, resolveFrontmatterImageAlt } from "@/lib/post-images";
 import { BrandLogo } from "@/components/brand-logo";
 
 interface PostHeaderProps {
@@ -11,9 +9,6 @@ interface PostHeaderProps {
 }
 
 export function PostHeader({ frontmatter, readingTime }: PostHeaderProps) {
-  const heroImage = resolveFrontmatterImage(frontmatter);
-  const heroAlt = resolveFrontmatterImageAlt(frontmatter) ?? frontmatter.title;
-
   return (
     <header className="mb-10 rounded-3xl border border-[color:var(--border-subtle)] bg-[color:var(--bg-card)] px-6 py-7 shadow-[var(--shadow-soft)] sm:px-8 sm:py-8">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[color:var(--border-subtle)] pb-5">
@@ -74,17 +69,7 @@ export function PostHeader({ frontmatter, readingTime }: PostHeaderProps) {
         ))}
       </div>
 
-      <div className="mt-7">
-        <div className="aspect-[16/9] sm:aspect-[2.2/1]">
-          <PostImage
-            alt={heroAlt}
-            className="rounded-2xl border border-[color:var(--border-subtle)]"
-            priority
-            sizes="(min-width: 1024px) 860px, 100vw"
-            src={heroImage}
-          />
-        </div>
-      </div>
+      {/* Cover image used for OG/social cards only — not rendered in article to avoid redundancy */}
     </header>
   );
 }

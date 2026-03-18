@@ -19,7 +19,14 @@ export interface PostFrontmatter {
   image?: string;
   thumbnail?: string;
   imageAlt?: string;
+  draft?: boolean;
 }
+
+// Check if we're in preview mode (via query param or env)
+const isPreviewMode = () => {
+  // In static build, always filter drafts unless SHOW_DRAFTS is set
+  return process.env.SHOW_DRAFTS === "true";
+};
 
 export interface Post {
   frontmatter: PostFrontmatter;
@@ -47,10 +54,13 @@ export function getPostBySlug(slug: string): Post {
   };
 }
 
-export function getAllPosts(): Post[] {
+export function getAllPosts(includeDrafts = false): Post[] {
   const slugs = getPostSlugs();
+  const showDrafts = includeDrafts || isPreviewMode();
+  
   return slugs
     .map((slug) => getPostBySlug(slug))
+    .filter((post) => showDrafts || !post.frontmatter.draft)
     .sort(
       (a, b) =>
         new Date(b.frontmatter.date).getTime() -
